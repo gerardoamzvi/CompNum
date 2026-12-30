@@ -41,4 +41,4 @@ La référence est `data/questions.json`. Les corrections sont proposées. Le sc
 
 ## Apparence
 
-Le menu **Apparence** en haut des pages permet de choisir **Clair**, **Sombre** ou **Système**. Le navigateur mémorise ce choix.
+Le menu **Apparence**, en haut à droite, permet de choisir **Clair**, **Sombre** ou **Système**. Le navigateur mémorise ce choix. Sur l’accueil, les cartes des thèmes s’affichent sur une à trois colonnes selon la largeur de l’écran.

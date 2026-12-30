@@ -33,22 +33,26 @@ export default async function Home() {
       </div>
     </section>
     {unavailable && <p role="status">La progression est momentanément indisponible.</p>}
-    {progress && <section>
+    {progress && <section className="progress-summary">
       <h2>Ma progression</h2>
-      <p>Réussite · {rate(progress.overall.correct, progress.overall.attempts)} ({progress.overall.correct}/{progress.overall.attempts})</p>
-      <p>Couverture · {progress.overall.covered}/{progress.overall.eligible} questions</p>
+      <div className="progress-figures">
+        <p>{progress.overall.covered}/{progress.overall.eligible} questions notées tentées</p>
+        <p>{progress.overall.attempts ? rate(progress.overall.correct, progress.overall.attempts) + ' de réussite' : 'Aucune tentative notée'}</p>
+      </div>
     </section>}
     <section>
       <h2>Thèmes</h2>
-      <ul className="topic-list">{Object.entries(topics).map(([id, label]) => {
+      <ul className="topic-grid">{Object.entries(topics).map(([id, label]) => {
         const stats = progress?.topics.find(topic => topic.id === id);
-        const detail = stats ? stats.covered + '/' + stats.eligible + ' tentées · ' + rate(stats.correct, stats.attempts)
-          : questions.filter(question => question.active && question.topic === id).length + ' questions';
+        const total = questions.filter(question => question.active && question.topic === id).length;
         return <li key={id}>
           <Link className="topic" href={'/quiz?topic=' + id}>
             <span className="topic-name">{label}</span>
-            <span className="topic-detail">{detail}</span>
             <ChevronRight size={16} aria-hidden />
+            <span className="topic-detail">{total} {total === 1 ? 'question' : 'questions'}</span>
+            {stats && <span className="topic-detail">
+              {stats.covered}/{stats.eligible} notées tentées{stats.attempts > 0 && ' · ' + rate(stats.correct, stats.attempts)}
+            </span>}
           </Link>
         </li>;
       })}</ul>
