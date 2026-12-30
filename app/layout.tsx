@@ -17,9 +17,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
       <Link href="/quiz"><ListChecks size={20} aria-hidden /> Réviser</Link>
       <Link href="/compte"><UserRound size={20} aria-hidden /> Compte</Link>
     </nav>
-    <div className="workspace">
-      <header className="toolbar"><ThemeSelect initialTheme={theme} /></header>
-      {children}
-    </div>
+    <header className="toolbar">
+      <Link href="/" className="mobile-brand">CompNum</Link>
+      <ThemeSelect initialTheme={theme} />
+    </header>
+    {children}
   </body></html>;
 }

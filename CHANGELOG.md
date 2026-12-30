@@ -30,3 +30,4 @@
 ## Apparence
 - Accueil inspiré de la liste de paquets d’Anki, avec une palette neutre et des compteurs alignés à droite.
 - Choix entre thème clair, sombre ou système, mémorisé par le navigateur.
+- Fonds unis en blanc ou noir, navigation mate et boutons arrondis inspirés de Spotify et d’Apple.
