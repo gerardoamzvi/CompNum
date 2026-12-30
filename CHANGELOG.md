@@ -26,3 +26,7 @@
 - Vérification intégrée de la connexion, de la reprise, de la remise de l’examen, de la progression, de l’isolation des comptes et des droits d’administration.
 - Nettoyage des comptes jetables, de leurs sessions et du rôle administrateur temporaire.
 - La réception des e-mails de confirmation et de récupération reste à vérifier avec une boîte de test.
+
+## Apparence
+- Accueil inspiré de la liste de paquets d’Anki, avec une palette neutre et des compteurs alignés à droite.
+- Choix entre thème clair, sombre ou système, mémorisé par le navigateur.

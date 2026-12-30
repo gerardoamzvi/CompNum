@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, ClipboardList } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { questionBank, questions as reference, topics } from '../lib/bank';
 import { dashboard } from './quiz/actions';
 
@@ -26,8 +26,8 @@ export default async function Home() {
       <h1>Compétences numériques</h1>
       <p>{questions.length} questions d’annales et d’entraînement</p>
       <div className="controls">
-        <Link className="button" href="/quiz"><BookOpen size={18} /> S’entraîner</Link>
-        <Link className="button secondary" href="/quiz?mode=exam"><ClipboardList size={18} /> Examen blanc</Link>
+        <Link className="button" href="/quiz">S’entraîner</Link>
+        <Link className="button secondary" href="/quiz?mode=exam">Examen blanc</Link>
       </div>
     </section>
     {unavailable && <p role="status">La progression est momentanément indisponible.</p>}
@@ -38,15 +38,18 @@ export default async function Home() {
     </section>}
     <section>
       <h2>Thèmes</h2>
-      <div className="grid">{Object.entries(topics).map(([id, label]) => {
+      <ul className="topic-list">{Object.entries(topics).map(([id, label]) => {
         const stats = progress?.topics.find(topic => topic.id === id);
-        return <Link className="card topic" href={'/quiz?topic=' + id} key={id}>
-          <div><strong>{label}</strong>
-            <p>{stats ? stats.covered + '/' + stats.eligible + ' tentées · ' + rate(stats.correct, stats.attempts)
-              : questions.filter(question => question.active && question.topic === id).length + ' questions'}</p>
-          </div><ArrowRight size={18} aria-hidden />
-        </Link>;
-      })}</div>
+        const detail = stats ? stats.covered + '/' + stats.eligible + ' tentées · ' + rate(stats.correct, stats.attempts)
+          : questions.filter(question => question.active && question.topic === id).length + ' questions';
+        return <li key={id}>
+          <Link className="topic" href={'/quiz?topic=' + id}>
+            <span className="topic-name">{label}</span>
+            <span className="topic-detail">{detail}</span>
+            <ChevronRight size={16} aria-hidden />
+          </Link>
+        </li>;
+      })}</ul>
     </section>
     {progress && progress.sessions.length > 0 && <section>
       <h2>Sessions récentes</h2>

@@ -38,3 +38,7 @@ Sur Vercel, utiliser `main` comme branche Production et définir les variables p
 ## Banque de questions
 
 La référence est `data/questions.json`. Les corrections sont proposées. Le score compare exactement l’ensemble des choix aux bonnes réponses et les questions à vérifier sont consultables en révision non notée.
+
+## Apparence
+
+Le menu **Apparence** en haut des pages permet de choisir **Clair**, **Sombre** ou **Système**. Le navigateur mémorise ce choix.
