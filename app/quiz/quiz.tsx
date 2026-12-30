@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { startQuiz, submitQuiz } from './actions';
 import type { Mode } from '../../lib/quiz';
 
-type Session = Awaited<ReturnType<typeof startQuiz>>;
+type Session = Exclude<Awaited<ReturnType<typeof startQuiz>>, { error: string }>;
 type Feedback = Awaited<ReturnType<typeof submitQuiz>>;
 
 export const modeLabels: Record<Mode, string> = {
@@ -67,7 +67,12 @@ export default function Quiz({ topics, initialTopic, initialMode, initialSession
     {!session || !question ? <form className="card setup" onSubmit={event => {
       event.preventDefault();
       run(async () => {
-        setSession(await startQuiz(mode, size, topic));
+        const result = await startQuiz(mode, size, topic);
+        if ('error' in result) {
+          setError(result.error);
+          return;
+        }
+        setSession(result);
         setIndex(0);
         setSelected({});
         setFeedback({});

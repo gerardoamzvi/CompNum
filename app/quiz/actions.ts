@@ -1,7 +1,7 @@
 'use server';
 
 import { randomUUID } from 'node:crypto';
-import { questions, topics } from '../../lib/bank';
+import { questionBank, topics } from '../../lib/bank';
 import { eligible, grade, publicQuestion, shuffle, statistics } from '../../lib/quiz';
 import type { Answer, Mode, Progress, Question } from '../../lib/quiz';
 import { currentUser, database } from '../../lib/supabase';
@@ -60,7 +60,7 @@ function attempts(rows: Stored[]) {
 export async function dashboard() {
   const user = await currentUser();
   if (!user || !process.env.SUPABASE_SECRET_KEY) return null;
-  const rows = await history(user.id);
+  const [rows, questions] = await Promise.all([history(user.id), questionBank()]);
   const items = attempts(rows);
   return {
     overall: statistics(questions, items),
@@ -74,7 +74,7 @@ export async function dashboard() {
   };
 }
 
-export async function startQuiz(mode: Mode, size: number, topic: string): Promise<Session> {
+export async function startQuiz(mode: Mode, size: number, topic: string): Promise<Session | { error: string }> {
   if (!modes.includes(mode) || !Number.isInteger(size) || size < 1 || size > 120 ||
       (topic && !Object.hasOwn(topics, topic))) throw new Error('Paramètres de session invalides.');
 
@@ -84,8 +84,9 @@ export async function startQuiz(mode: Mode, size: number, topic: string): Promis
     if (!user || !process.env.SUPABASE_SECRET_KEY) throw new Error('Connecte-toi pour utiliser ce mode.');
     for (const item of attempts(await history(user.id))) progress[item.id] ??= item;
   }
-  const pool = eligible(questions, mode, progress, mode === 'exam' ? undefined : topic);
-  if (!pool.length) throw new Error('Aucune question disponible pour ces critères.');
+  const pool = eligible(await questionBank(), mode, progress, mode === 'exam' ? undefined : topic);
+  if (mode === 'exam' && pool.length < 60) return { error: 'Il faut 60 questions actives et notées pour lancer un examen.' };
+  if (!pool.length) return { error: 'Aucune question disponible pour ces critères.' };
   const snapshots = shuffle(pool).slice(0, mode === 'exam' ? 60 : size)
     .map(question => ({ ...question, options: shuffle(question.options) }));
   const row: Stored = {
@@ -133,7 +134,7 @@ export async function submitQuiz(
   const ids = Object.keys(responses).map(Number);
   if (!modes.includes(actualMode) || ids.length === 0 || ids.length > 120) throw new Error('Réponses invalides.');
   if (actualMode === 'exam' && ids.length !== 60) throw new Error('Remets les 60 réponses ensemble.');
-  const pool = row?.snapshots ?? questions;
+  const pool = row?.snapshots ?? await questionBank();
   const results: Record<number, ReturnType<typeof feedback>> = {};
   const answers = { ...row?.answers };
   for (const questionId of ids) {

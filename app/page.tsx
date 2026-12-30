@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ClipboardList } from 'lucide-react';
-import { questions, topics } from '../lib/bank';
+import { questionBank, questions as reference, topics } from '../lib/bank';
 import { dashboard } from './quiz/actions';
 
 const labels = {
@@ -12,8 +12,11 @@ function rate(correct: number, total: number) {
   return total ? new Intl.NumberFormat('fr-FR', { style: 'percent' }).format(correct / total) : '—';
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   let progress: Awaited<ReturnType<typeof dashboard>> = null;
+  const questions = await questionBank().catch(() => reference);
   let unavailable = false;
   try { progress = await dashboard(); } catch { unavailable = true; }
 

@@ -36,3 +36,11 @@ export function database() {
   if (!url || !key) throw new Error('Supabase doit être configuré côté serveur.');
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
+
+export async function adminAccess() {
+  const user = await currentUser();
+  if (!user || !process.env.SUPABASE_SECRET_KEY) return null;
+  const client = database();
+  const { data } = await client.from('compnum_admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  return data ? { user, client } : null;
+}

@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { account } from './actions';
-import { authConfigured, currentUser } from '../../lib/supabase';
+import { adminAccess, authConfigured, currentUser } from '../../lib/supabase';
 
 export default async function AccountPage({ searchParams }: {
   searchParams: Promise<{ message?: string; recovery?: string }>;
@@ -12,6 +13,7 @@ export default async function AccountPage({ searchParams }: {
     {message && <p role="status">{message}</p>}
     {!authConfigured() ? <p>La connexion est indisponible sur cette instance.</p> : user ? <>
       <p>{user.email}</p>
+      {await adminAccess() && <p><Link href="/admin">Administration</Link></p>}
       {recovery === '1' && <form action={account} className="card">
         <label>Nouveau mot de passe<input required minLength={8} type="password" name="password" autoComplete="new-password" /></label>
         <button name="operation" value="update">Enregistrer le mot de passe</button>

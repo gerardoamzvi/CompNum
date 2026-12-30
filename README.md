@@ -1,41 +1,40 @@
 # CompNum
-Application de révision L1 Économie-Gestion — Next.js / Supabase / Vercel.
 
-Lire `AGENTS.md` et `PROJECT_SPEC.md` avant de développer. Le dossier contient un prototype, pas encore une application de production.
+Application de révision en français pour la L1 Économie-Gestion. Lire `AGENTS.md` et `PROJECT_SPEC.md` avant de développer.
 
-## Démarrage local (PowerShell)
-Ouvrir ce dossier dans Codex local. Vérifier Git et Node.js (LTS compatible avec Next.js), puis :
+## Démarrage local
 
-```powershell
-npm install
-npm run dev
-```
-
-Ouvrir http://localhost:3000. Le build doit être vérifié avec `npm run build`. Aucun résultat de build n'est revendiqué à ce stade.
-
-## Git
-Si aucun dépôt n'existe :
+Avec Node.js 24 et npm, depuis le dossier CompNum sous PowerShell.
 
 ```powershell
-git init -b main
-git add .
-git commit -m "Initialisation du socle CompNum"
-git switch -c dev
-git remote add origin https://github.com/gerardoamzvi/CompNum.git
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Si le remote existe ou si le dépôt distant contient des commits, inspecter avant de continuer. Ne pas forcer de push. Le propriétaire poussera les branches (`git push -u origin main` et `git push -u origin dev`) après validation.
+Ouvrir [CompNum en local](http://localhost:3000). Le mode invité permet de s’entraîner, de passer un examen blanc de 60 questions et de consulter les questions à vérifier. Les comptes donnent accès à l’historique, à la reprise des sessions, aux questions inédites, aux erreurs à refaire et aux statistiques personnelles. Les réponses d’un examen sont enregistrées à sa remise.
 
-## Supabase et Vercel
-Copier `.env.example` vers `.env.local` et renseigner les valeurs du projet Dev lorsque l'intégration sera prête. Ne jamais committer ce fichier. Le code d'authentification et les migrations complètes restent à développer. Utiliser les clés publiques Supabase pour le client et une clé secrète uniquement côté serveur si nécessaire. Appliquer les migrations en Dev avant Prod ; importer la banque V2 de façon idempotente et transactionnelle. Dans Vercel, importer le dépôt, choisir main comme branche Production et définir les variables Preview (Dev) et Production (Prod) séparément. Configurer les redirections Supabase Auth après obtention des URL. Ne pas exposer les clés secrètes dans les logs ou le chat.
+```powershell
+npm.cmd test
+npm.cmd run build
+npm.cmd run typecheck
+```
 
-## Fichiers
-- `app/` : prototype d'interface.
-- `data/questions.json` : banque V2 de référence.
-- `supabase/001_initial.sql` : schéma initial incomplet, à compléter.
-- `AGENTS.md` : consignes permanentes Codex.
-- `PROJECT_SPEC.md` : contexte et cahier des charges.
-- `CHANGELOG.md` : suivi des évolutions.
+Les tests incluent la validation de la banque V2 et l’exécution locale des migrations avec PostgreSQL embarqué. Vérifier également l’inscription, la récupération du mot de passe, les sessions et l’administration sur le projet Supabase Dev avant toute mise en production.
 
-## Parcours en développement
-Le parcours invité permet de réviser dès le démarrage local. Les comptes et le suivi personnel requièrent Supabase Dev. La migration `supabase/migrations/202612300001_quiz_sessions.sql` crée l’historique, accessible via le serveur CompNum. Lance `npm test` pour les tests unitaires.
+## Configuration Supabase Dev
+
+1. Copier `.env.example` dans `.env.local`. Renseigner `NEXT_PUBLIC_SUPABASE_URL` avec l’URL Dev, `NEXT_PUBLIC_SUPABASE_ANON_KEY` avec sa clé publique et `SUPABASE_SECRET_KEY` avec une clé **Secret** créée dans **Project Settings → API Keys** du projet Dev. Conserver cette dernière uniquement dans la configuration serveur.
+2. Appliquer les fichiers de `supabase/migrations/` dans l’ordre sur Dev. Les exécuter une fois chacun via le SQL Editor ou un CLI Supabase relié au bon projet. Le fichier `supabase/001_initial.sql` est le prototype livré à l’origine et les nouvelles migrations sont autonomes.
+3. Dans Supabase Auth, autoriser `http://localhost:3000/auth/callback` pour la confirmation et la récupération de compte. Configurer l’URL de site selon l’environnement.
+4. Créer le compte du propriétaire via Supabase Auth, relever son UUID et l’ajouter depuis le SQL Editor à `public.compnum_admins` avec `insert into public.compnum_admins (user_id) values ('UUID_DU_COMPTE');`.
+5. Se connecter dans CompNum, ouvrir **Compte → Administration** et initialiser la banque V2 de référence. Elle conserve les IDs 1 à 120. Les nouvelles questions reçoivent leur ID de PostgreSQL, à partir de 121.
+
+## Git et déploiement
+
+La branche `main` contient le socle initial. Le développement se poursuit sur `dev`. Le propriétaire pousse les branches sur le dépôt GitHub configuré comme `origin`.
+
+Sur Vercel, utiliser `main` comme branche Production et définir les variables par environnement. Les previews utilisent Supabase Dev et Production utilise Supabase Prod. Définir `COMPNUM_SITE_URL` pour une URL stable ou utiliser l’URL fournie par Vercel pour les previews. Autoriser les URL de redirection correspondantes dans Supabase Auth. Appliquer les migrations en Prod après validation sur Dev et accord du propriétaire.
+
+## Banque de questions
+
+La référence est `data/questions.json`. Les corrections sont proposées. Le score compare exactement l’ensemble des choix aux bonnes réponses et les questions à vérifier sont consultables en révision non notée.

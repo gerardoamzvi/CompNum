@@ -14,3 +14,9 @@
 - Entraînement invité, examen blanc de 60 questions et révision non notée.
 - Correction côté serveur, statistiques et historique pour les comptes configurés.
 - Connexion, inscription et récupération du mot de passe via Supabase Auth.
+
+## 0.2.1 — administration de la banque
+- Liste filtrable, activation et désactivation des questions, aperçu et validation des imports JSON V2.
+- Import atomique avec attribution des nouveaux ID par PostgreSQL et conservation des versions.
+- Liste des comptes dans l’espace administrateur protégé par Supabase.
+- Tests locaux des migrations et vérification navigateur de l’entraînement, de l’examen et de la révision non notée.
