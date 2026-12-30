@@ -39,3 +39,7 @@
 ## Accueil adaptatif
 - Les thèmes s’affichent en cartes sur une à trois colonnes, avec un compteur de progression sur la ligne du titre.
 - Le choix d’apparence est aligné sur le coin supérieur droit de la fenêtre.
+
+## Relecture des annales
+- Les questions 3, 12 et 20 passent en version 2 et entrent dans le score après vérification de leur correction proposée.
+- La banque contient 114 questions notées et 6 questions encore à vérifier.

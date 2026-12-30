@@ -169,7 +169,7 @@
     {
       "id": 3,
       "legacyId": "annale-03",
-      "version": 1,
+      "version": 2,
       "active": true,
       "subject": "competences_numeriques",
       "topic": "identite",
@@ -218,9 +218,12 @@
         12,
         18
       ],
-      "correctionStatus": "interpretation_a_verifier",
-      "scoringMode": "review_only",
-      "reviewNote": "B peut avoir un sens indirect, mais C décrit la fonction propre du mot de passe."
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "reviewNote": "B peut avoir un sens indirect, mais C décrit la fonction propre du mot de passe.",
+      "referenceUrls": [
+        "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      ]
     },
     {
       "id": 4,
@@ -661,7 +664,7 @@
     {
       "id": 12,
       "legacyId": "annale-18",
-      "version": 1,
+      "version": 2,
       "active": true,
       "subject": "competences_numeriques",
       "topic": "cryptographie",
@@ -711,9 +714,12 @@
         42,
         44
       ],
-      "correctionStatus": "interpretation_a_verifier",
-      "scoringMode": "review_only",
-      "reviewNote": "D est cité dans le cours comme exemple de signature électronique recueillie sur écran tactile (diapo 44), mais ne garantit pas la présence d'une signature cryptographique."
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "reviewNote": "D est cité dans le cours comme exemple de signature électronique recueillie sur écran tactile (diapo 44), mais ne garantit pas la présence d'une signature cryptographique.",
+      "referenceUrls": [
+        "https://csrc.nist.gov/pubs/fips/186-5/final"
+      ]
     },
     {
       "id": 13,
@@ -1111,7 +1117,7 @@
     {
       "id": 20,
       "legacyId": "annale-54",
-      "version": 1,
+      "version": 2,
       "active": true,
       "subject": "competences_numeriques",
       "topic": "information",
@@ -1169,9 +1175,12 @@
         146,
         147
       ],
-      "correctionStatus": "interpretation_a_verifier",
-      "scoringMode": "review_only",
-      "reviewNote": "A est utile si le recoupement porte sur des sources réellement indépendantes."
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "reviewNote": "A est utile si le recoupement porte sur des sources réellement indépendantes.",
+      "referenceUrls": [
+        "https://www.economie.gouv.fr/bercy-decode/les-bons-reflexes-avoir-pour-eviter-la-desinformation"
+      ]
     },
     {
       "id": 21,
@@ -6641,8 +6650,8 @@
     "entrainement": 97,
     "single": 28,
     "multiple": 92,
-    "examEligible": 111,
-    "reviewOnly": 9
+    "examEligible": 114,
+    "reviewOnly": 6
   },
   "quizConfiguration": {
     "defaultSessionSize": 60,

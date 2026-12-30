@@ -37,7 +37,7 @@ Sur Vercel, utiliser `main` comme branche Production et définir les variables p
 
 ## Banque de questions
 
-La référence est `data/questions.json`. Les corrections sont proposées. Le score compare exactement l’ensemble des choix aux bonnes réponses et les questions à vérifier sont consultables en révision non notée.
+La référence est `data/questions.json`. La banque contient 120 questions, dont 114 notées et 6 consultables en révision non notée. Le score compare exactement l’ensemble des choix aux réponses proposées. Les questions 3, 12 et 20 ont été relues à partir des fiches de cours et de références techniques ou pédagogiques. Leurs énoncés et leurs options restent ceux des annales.
 
 ## Apparence
 

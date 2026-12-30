@@ -32,7 +32,29 @@ test('Les migrations isolent les données, préservent les versions et importent
       db.query('select public.compnum_import($1, $2::jsonb, $3)', [actor, JSON.stringify(items), initial]);
 
     await assert.rejects(runImport(bank.questions, true, student), /administrateur/);
-    await runImport(bank.questions, true);
+    const reviewedIds = [3, 12, 20];
+    const originalQuestions = bank.questions.map(question => {
+      if (!reviewedIds.includes(question.id)) return question;
+      const { referenceUrls, ...original } = question;
+      return { ...original, version: 1, correctionStatus: 'interpretation_a_verifier', scoringMode: 'review_only' };
+    });
+    await runImport(originalQuestions, true);
+    await db.exec('reset role');
+    const reviewMigration = fromRoot('supabase/migrations/202612300003_reviewed_questions.sql');
+    await db.exec(reviewMigration);
+    await db.exec(reviewMigration);
+    for (const id of reviewedIds) {
+      const { rows } = await db.query(
+        'select payload from public.question_versions where question_id = $1 order by version', [id],
+      );
+      assert.deepEqual(rows.map(row => row.payload), [
+        originalQuestions.find(question => question.id === id),
+        bank.questions.find(question => question.id === id),
+      ]);
+    }
+    await db.exec('set role service_role');
+    const actualBank = await db.query('select payload from public.question_bank order by id');
+    assert.deepEqual(actualBank.rows.map(row => row.payload), bank.questions);
     assert.deepEqual((await db.query('select id from public.question_bank order by id')).rows.map(row => row.id),
       bank.questions.map(question => question.id));
 
