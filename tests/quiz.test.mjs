@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { eligible, grade, publicQuestion, shuffle, statistics } from '../lib/quiz.ts';
+
+const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8'));
+
+test('La banque contient les 120 ID uniques, dont 111 notés et 9 à vérifier', () => {
+  assert.deepEqual(bank.questions.map(question => question.id), Array.from({ length: 120 }, (_, index) => index + 1));
+  assert.equal(eligible(bank.questions, 'exam', {}).length, 111);
+  assert.equal(eligible(bank.questions, 'review', {}).length, 9);
+  for (const question of bank.questions) {
+    assert.ok(bank.topics[question.topic]);
+    assert.deepEqual(question.options.filter(option => option.correct).map(option => option.id).sort(), [...question.correctOptionIds].sort());
+  }
+});
+
+test('Le tirage est sans doublon et préserve la source', () => {
+  const pool = eligible(bank.questions, 'exam', {});
+  const draw = shuffle(pool, () => 0).slice(0, 60);
+  assert.equal(new Set(draw.map(question => question.id)).size, 60);
+  assert.equal(pool[0].id, 1);
+  assert.notEqual(draw[0].id, pool[0].id);
+});
+
+test('La correction exacte ignore l’ordre et rejette les choix invalides', () => {
+  const question = eligible(bank.questions, 'exam', {}).find(item => item.correctOptionIds.length > 1);
+  assert.equal(grade(question, [...question.correctOptionIds].reverse()).correct, true);
+  assert.equal(grade(question, question.correctOptionIds.slice(1)).correct, false);
+  assert.throws(() => grade(question, ['inconnu']));
+  assert.throws(() => grade(question, [question.options[0].id, question.options[0].id]));
+  assert.equal(grade(eligible(bank.questions, 'review', {})[0], []).correct, null);
+});
+
+test('Le DTO public ne contient aucune correction', () => {
+  const { options, ...fields } = publicQuestion(bank.questions[0]);
+  assert.deepEqual(Object.keys(fields), ['id', 'topic', 'prompt', 'selection']);
+  assert.deepEqual(Object.keys(options[0]), ['id', 'text']);
+});
+
+test('Les filtres et statistiques distinguent tentatives et couverture', () => {
+  const progress = { 1: { correct: false, date: '2026-12-30' } };
+  assert.deepEqual(eligible(bank.questions, 'errors', progress).map(question => question.id), [1]);
+  assert.equal(eligible(bank.questions, 'unseen', progress).length, 110);
+  assert.deepEqual(statistics(bank.questions, [{ id: 1, correct: false }, { id: 1, correct: true }]),
+    { attempts: 2, correct: 1, covered: 1, eligible: 111 });
+});

@@ -36,3 +36,6 @@ Copier `.env.example` vers `.env.local` et renseigner les valeurs du projet Dev 
 - `AGENTS.md` : consignes permanentes Codex.
 - `PROJECT_SPEC.md` : contexte et cahier des charges.
 - `CHANGELOG.md` : suivi des évolutions.
+
+## Parcours en développement
+Le parcours invité permet de réviser dès le démarrage local. Les comptes et le suivi personnel requièrent Supabase Dev. La migration `supabase/migrations/202612300001_quiz_sessions.sql` crée l’historique, accessible via le serveur CompNum. Lance `npm test` pour les tests unitaires.
