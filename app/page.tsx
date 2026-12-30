@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { questionBank, questions as reference, topics } from '../lib/bank';
 import { dashboard } from './quiz/actions';
+import { requireUserWhenConfigured } from '../lib/supabase';
 
 const labels = {
   practice: 'Entraînement', exam: 'Examen blanc', unseen: 'Questions inédites',
@@ -15,6 +16,7 @@ function rate(correct: number, total: number) {
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
+  await requireUserWhenConfigured();
   let progress: Awaited<ReturnType<typeof dashboard>> = null;
   const questions = await questionBank().catch(() => reference);
   let unavailable = false;

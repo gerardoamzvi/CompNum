@@ -1,13 +1,13 @@
 import Quiz from './quiz';
 import { resumeQuiz } from './actions';
 import { topics } from '../../lib/bank';
-import { currentUser } from '../../lib/supabase';
+import { requireUserWhenConfigured } from '../../lib/supabase';
 
 export default async function QuizPage({ searchParams }: {
   searchParams: Promise<{ topic?: string; mode?: string; session?: string }>;
 }) {
   const { topic, mode, session } = await searchParams;
-  const user = await currentUser();
+  const user = await requireUserWhenConfigured();
   let resumed = null;
   if (session && user) {
     try { resumed = await resumeQuiz(session); }

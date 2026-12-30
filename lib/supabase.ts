@@ -2,6 +2,8 @@ import 'server-only';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { cache } from 'react';
 
 export function authConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -23,11 +25,17 @@ export async function authClient() {
   });
 }
 
-export async function currentUser() {
+export const currentUser = cache(async () => {
   if (!authConfigured()) return null;
   const client = await authClient();
   const { data } = await client.auth.getUser();
   return data.user;
+});
+
+export async function requireUserWhenConfigured() {
+  const user = await currentUser();
+  if (authConfigured() && !user) redirect('/compte');
+  return user;
 }
 
 export function database() {

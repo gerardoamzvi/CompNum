@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Ouvrir [CompNum en local](http://localhost:3000). Le mode invité permet de s’entraîner, de passer un examen blanc de 60 questions et de consulter les questions à vérifier. Les comptes donnent accès à l’historique, à la reprise des sessions, aux questions inédites, aux erreurs à refaire et aux statistiques personnelles. Les réponses d’un examen sont enregistrées à sa remise.
+Ouvrir [CompNum en local](http://localhost:3000). Quand Supabase Auth est configuré, la connexion ouvre l’accès aux révisions et à la progression personnelle. L’inscription et la récupération du mot de passe ont chacune leur écran. Le démarrage sans configuration Supabase permet d’essayer l’entraînement, l’examen blanc et la révision non notée en invité. Les réponses d’un examen sont enregistrées à sa remise.
 
 ```powershell
 npm.cmd test

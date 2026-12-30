@@ -31,3 +31,7 @@
 - Accueil inspiré de la liste de paquets d’Anki, avec une palette neutre et des compteurs alignés à droite.
 - Choix entre thème clair, sombre ou système, mémorisé par le navigateur.
 - Fonds unis en blanc ou noir, navigation mate et boutons arrondis inspirés de Spotify et d’Apple.
+
+## Parcours de connexion
+- Accueil et quiz accessibles après connexion lorsque Supabase Auth est configuré.
+- Un seul formulaire par écran pour la connexion, la création de compte et la récupération du mot de passe.
