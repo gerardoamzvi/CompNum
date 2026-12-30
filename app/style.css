@@ -7,7 +7,11 @@
   --panel: light-dark(#f5f5f5, #1c1c1c);
   --text: light-dark(#181818, #f5f5f5);
   --muted: light-dark(#555, #b9b9b9);
-  --line: light-dark(#dedede, #3c3c3c);
+  --line: light-dark(#b4b4b4, #3c3c3c);
+  --control-line: light-dark(#858585, #3c3c3c);
+  --quiz-surface: light-dark(#fff, #1c1c1c);
+  --option-selected: light-dark(#f1f1f1, transparent);
+  --option-selected-line: light-dark(#353535, #3c3c3c);
   --primary: light-dark(#181818, #f5f5f5);
   --on-primary: light-dark(#fff, #121212);
   --hover: light-dark(#ededed, #292929);
@@ -23,7 +27,7 @@ main { width: min(100%, 880px); margin: auto; padding: 16px 24px 110px; }
 .mobile-brand { color: var(--text); font-weight: 750; text-decoration: none; letter-spacing: -.025em; }
 .theme-select { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .875rem; }
 .theme-select span { flex-shrink: 0; }
-.theme-select select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+.theme-select select { min-height: 44px; padding: 0 10px; border: 1px solid var(--control-line); border-radius: 999px;
   background: var(--bg); color: var(--text); }
 nav { position: fixed; z-index: 2; bottom: 0; left: 0; right: 0;
   display: flex; justify-content: space-around; gap: 4px; padding: 6px 6px max(6px, env(safe-area-inset-bottom));
@@ -79,11 +83,11 @@ section, footer { margin-top: 32px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
 button, .button { display: inline-flex; gap: 8px; justify-content: center; align-items: center; min-height: 46px; border-radius: 999px;
   padding: 10px 18px; background: var(--primary); color: var(--on-primary); font-weight: 650; text-decoration: none; cursor: pointer; }
-.secondary { background: var(--bg); color: var(--primary); border: 1px solid var(--line); }
+.secondary { background: var(--bg); color: var(--primary); border: 1px solid var(--control-line); }
 button:disabled { opacity: .65; cursor: default; }
 form label { display: grid; gap: 5px; margin-bottom: 14px; font-weight: 600; }
-form input, form select { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-height: 44px; width: 100%; }
-.setup, .quiz { max-width: 760px; }
+form input, form select { padding: 10px; border: 1px solid var(--control-line); border-radius: 10px; background: var(--bg); min-height: 44px; width: 100%; }
+.setup, .quiz { max-width: 760px; background: var(--quiz-surface); }
 .quiz fieldset { min-width: 0; }
 .quiz { overflow-wrap: anywhere; }
 .auth-screen { width: min(100%, 440px); padding-top: clamp(20px, 8vh, 80px); }
@@ -92,7 +96,8 @@ form input, form select { padding: 10px; border: 1px solid var(--line); border-r
 .auth-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .auth-links a { font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
 legend { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 690; margin: 14px 0; }
-.option { border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; padding: 0 12px; }
+.option { border: 1px solid var(--control-line); border-radius: 12px; margin: 8px 0; padding: 0 12px; }
+.option:has(input:checked) { background: var(--option-selected); border-color: var(--option-selected-line); }
 .option label { display: flex; align-items: center; gap: 12px; min-height: 47px; cursor: pointer; }
 .option input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--primary); }
 .notice { padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }

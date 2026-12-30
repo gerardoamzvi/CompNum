@@ -31,9 +31,25 @@ Les tests incluent la validation de la banque V2 et l’exécution locale des mi
 
 ## Git et déploiement
 
-La branche `main` contient le socle initial. Le développement se poursuit sur `dev`. Le propriétaire pousse les branches sur le dépôt GitHub configuré comme `origin`.
+La branche `dev` sert au développement et `main` reçoit les versions validées. Le propriétaire pousse les branches sur le dépôt GitHub configuré comme `origin`.
 
-Sur Vercel, utiliser `main` comme branche Production et définir les variables par environnement. Les previews utilisent Supabase Dev et Production utilise Supabase Prod. Définir `COMPNUM_SITE_URL` pour une URL stable ou utiliser l’URL fournie par Vercel pour les previews. Autoriser les URL de redirection correspondantes dans Supabase Auth. Appliquer les migrations en Prod après validation sur Dev et accord du propriétaire.
+### Première mise en ligne
+
+1. Préparer Supabase Prod. Sur une base neuve, appliquer les migrations dans l’ordre et initialiser la banque de référence. Sur une base CompNum existante, appliquer uniquement les migrations manquantes et utiliser l’import versionné. Créer le compte administrateur Prod uniquement si l’interface d’administration est nécessaire.
+2. Dans Vercel, connecter le dépôt GitHub, utiliser Next.js, sélectionner Node.js 24 et définir `main` comme branche Production. Renseigner les variables avant le déploiement.
+
+| Variable Vercel | Production | Preview |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL Supabase Prod | URL Supabase Dev |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publique Prod | Clé publique Dev |
+| `SUPABASE_SECRET_KEY` | Clé serveur Prod | Clé serveur Dev |
+| `COMPNUM_SITE_URL` | URL HTTPS publique de CompNum, sans barre finale | URL Preview stable et autorisée, ou laisser vide pour utiliser l’URL Vercel |
+
+3. Dans Supabase Prod, définir l’URL HTTPS publique comme **Site URL** et autoriser la même URL suivie de `/auth/callback` dans **Redirect URLs**. Garder la confirmation d’adresse activée. Configurer un expéditeur SMTP ou un Send Email Hook pour les inscriptions publiques. L’expéditeur Supabase par défaut est réservé aux adresses de l’équipe.
+4. Le propriétaire pousse `main`. Si le dépôt vient d’être créé, il peut ensuite l’importer dans Vercel et y définir directement les variables Production. Une modification de variables sur un déploiement existant nécessite un redéploiement.
+5. Vérifier la connexion, la confirmation et la récupération par e-mail sur l’URL publique. Supabase Dev et Supabase Prod ont des comptes et des progressions séparés. Les utilisateurs créent leur compte sur le site public.
+
+Le compte de connexion PostgreSQL sert aux opérations de base de données. Le site Vercel utilise les trois variables Supabase du tableau.
 
 ## Banque de questions
 

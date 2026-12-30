@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { eligible, grade, publicQuestion, shuffle, statistics } from '../lib/quiz.ts';
+import { eligible, grade, orderTopicQuestions, publicQuestion, shuffle, statistics } from '../lib/quiz.ts';
 
 const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8'));
 
@@ -15,6 +15,18 @@ test('La banque contient les 150 ID uniques, dont 144 notés et 6 à vérifier',
     assert.ok(bank.topics[question.topic]);
     assert.deepEqual(question.options.filter(option => option.correct).map(option => option.id).sort(), [...question.correctOptionIds].sort());
   }
+});
+
+test('Un thème propose les inédites en premier et reprend l’ordre des ID une fois tout tenté', () => {
+  const pool = eligible(bank.questions, 'practice', {}, 'intro').reverse();
+  const progress = {
+    24: { correct: true, date: '2026-12-30' },
+    122: { correct: false, date: '2026-12-30' },
+  };
+  assert.deepEqual(orderTopicQuestions(pool, progress).map(question => question.id), [25, 121, 123, 124, 24, 122]);
+  const done = Object.fromEntries(pool.map(question => [question.id, { correct: true, date: '2026-12-30' }]));
+  assert.deepEqual(orderTopicQuestions(pool, done).map(question => question.id), [24, 25, 121, 122, 123, 124]);
+  assert.deepEqual(pool.map(question => question.id), [124, 123, 122, 121, 25, 24]);
 });
 
 test('Le tirage est sans doublon et préserve la source', () => {

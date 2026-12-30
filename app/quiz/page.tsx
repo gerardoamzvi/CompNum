@@ -8,6 +8,10 @@ export default async function QuizPage({ searchParams }: {
 }) {
   const { topic, mode, session } = await searchParams;
   const user = await requireUserWhenConfigured();
+  const personal = Boolean(user && process.env.SUPABASE_SECRET_KEY);
+  const selectedTopic = topic && Object.hasOwn(topics, topic) ? topic : '';
+  const initialMode = mode === 'exam' || mode === 'review' || (mode === 'unseen' && personal)
+    ? mode : 'practice';
   const bankSize = (await questionBank().catch(() => questions)).filter(question => question.active).length;
   let resumed = null;
   if (session && user) {
@@ -18,9 +22,9 @@ export default async function QuizPage({ searchParams }: {
   return <main>
     <h1>Réviser</h1>
     {session && !resumed && <p role="status">Cette session est indisponible.</p>}
-    <Quiz topics={topics} initialTopic={topic && Object.hasOwn(topics, topic) ? topic : ''}
-      initialMode={mode === 'exam' ? 'exam' : mode === 'review' ? 'review' : 'practice'}
+    <Quiz key={JSON.stringify([selectedTopic, initialMode, session])} topics={topics}
+      initialTopic={selectedTopic} initialMode={initialMode}
       bankSize={bankSize}
-      initialSession={resumed} personal={Boolean(user && process.env.SUPABASE_SECRET_KEY)} />
+      initialSession={resumed} personal={personal} />
   </main>;
 }

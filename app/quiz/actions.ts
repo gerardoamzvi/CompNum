@@ -2,7 +2,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { questionBank, topics } from '../../lib/bank';
-import { eligible, grade, publicQuestion, shuffle, statistics } from '../../lib/quiz';
+import { eligible, grade, orderTopicQuestions, publicQuestion, shuffle, statistics } from '../../lib/quiz';
 import type { Answer, Mode, Progress, Question } from '../../lib/quiz';
 import { currentUser, database } from '../../lib/supabase';
 
@@ -80,14 +80,21 @@ export async function startQuiz(mode: Mode, size: number, topic: string): Promis
 
   const user = await currentUser();
   const progress: Progress = {};
-  if (mode === 'errors' || mode === 'unseen') {
-    if (!user || !process.env.SUPABASE_SECRET_KEY) throw new Error('Connecte-toi pour utiliser ce mode.');
+  const personal = Boolean(user && process.env.SUPABASE_SECRET_KEY);
+  const needsProgress = mode === 'errors' || mode === 'unseen';
+  const orderedTopic = Boolean(topic) && (mode === 'practice' || mode === 'unseen');
+  if (needsProgress && !personal) throw new Error('Connecte-toi pour utiliser ce mode.');
+  if (user && personal && (needsProgress || orderedTopic)) {
     for (const item of attempts(await history(user.id))) progress[item.id] ??= item;
   }
   const pool = eligible(await questionBank(), mode, progress, mode === 'exam' ? undefined : topic);
   if (mode === 'exam' && pool.length < 60) return { error: 'Il faut 60 questions actives et notées pour lancer un examen.' };
+  if (mode === 'unseen' && !pool.length) {
+    return { error: 'Il ne reste aucune question inédite pour ce choix. Sélectionne « Toutes les questions » pour réviser.' };
+  }
   if (!pool.length) return { error: 'Aucune question disponible pour ces critères.' };
-  const snapshots = shuffle(pool).slice(0, mode === 'exam' ? 60 : size)
+  const ordered = orderedTopic ? orderTopicQuestions(pool, progress) : shuffle(pool);
+  const snapshots = ordered.slice(0, mode === 'exam' ? 60 : size)
     .map(question => ({ ...question, options: shuffle(question.options) }));
   const row: Stored = {
     id: user && process.env.SUPABASE_SECRET_KEY ? randomUUID() : '',

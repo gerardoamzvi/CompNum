@@ -30,6 +30,7 @@ export default async function Home() {
       <div className="controls">
         <Link className="button" href="/quiz">S’entraîner</Link>
         <Link className="button secondary" href="/quiz?mode=exam">Examen blanc</Link>
+        {progress && <Link className="button secondary" href="/quiz?mode=unseen">Questions inédites</Link>}
       </div>
     </section>
     {unavailable && <p role="status">La progression est momentanément indisponible.</p>}

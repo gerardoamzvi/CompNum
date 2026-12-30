@@ -83,15 +83,18 @@ export default function Quiz({ topics, initialTopic, initialMode, initialSession
     }}>
       <label>Mode<select value={mode} onChange={event => setMode(event.target.value as Mode)}>
         {Object.entries(modeLabels).map(([id, label]) => <option key={id} value={id}
-          disabled={!personal && (id === 'errors' || id === 'unseen')}>{label}</option>)}
+          disabled={!personal && (id === 'errors' || id === 'unseen')}>{id === 'practice' ? 'Toutes les questions' : label}</option>)}
       </select></label>
-      {mode === 'exam' ? <p>60 questions. La correction apparaît après la remise de l’examen.</p> : <>
+      {mode === 'exam' ? <p>60 questions tirées dans toute la banque notée, y compris celles déjà faites. Correction après la remise.</p> : <>
         <label>Thème<select value={topic} onChange={event => setTopic(event.target.value)}>
           <option value="">Tous les thèmes</option>
           {Object.entries(topics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select></label>
         <label>Nombre de questions souhaité<input type="number" min={1} max={maxSize} value={size}
           required onChange={event => setSize(event.target.valueAsNumber)} /></label>
+        {mode === 'unseen' && <p>Seules les questions encore jamais notées sont tirées. La session peut comporter moins de questions que demandé.</p>}
+        {mode === 'practice' && topic && personal &&
+          <p>Les questions inédites passent en premier. Les questions déjà faites complètent la session si besoin.</p>}
       </>}
       <button disabled={pending}>{pending ? 'Préparation…' : 'Commencer'}</button>
     </form> : <section className="card quiz" aria-label="Session de révision">

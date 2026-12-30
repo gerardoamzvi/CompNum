@@ -47,3 +47,7 @@
 ## Banque de 150 questions
 - Ajout de 30 QCM d’entraînement sur huit thèmes à partir des fiches du cours, avec explication pour chaque option.
 - La banque atteint 150 questions, dont 144 notées. La taille proposée en entraînement suit le nombre de questions actives de la banque.
+
+## Révision par thème et contraste
+- Dans un thème, l’entraînement propose d’abord les questions inédites, puis les questions déjà tentées en suivant l’ordre de leurs ID dans chaque groupe. Le filtre « Questions inédites » permet de faire uniquement les nouvelles.
+- Fond blanc dans les quiz et bordures renforcées en thème clair.

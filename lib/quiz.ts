@@ -38,6 +38,12 @@ export function eligible(questions: Question[], mode: Mode, progress: Progress, 
   });
 }
 
+export function orderTopicQuestions(questions: Question[], progress: Progress) {
+  return [...questions].sort((first, second) =>
+    Number(Boolean(progress[first.id])) - Number(Boolean(progress[second.id])) || first.id - second.id,
+  );
+}
+
 export function shuffle<T>(values: T[], random = Math.random): T[] {
   const shuffled = [...values];
   for (let index = shuffled.length - 1; index > 0; index--) {
