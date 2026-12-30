@@ -19,7 +19,7 @@ npm.cmd run build
 npm.cmd run typecheck
 ```
 
-Les tests incluent la validation de la banque V2 et l’exécution locale des migrations avec PostgreSQL embarqué. Vérifier également l’inscription, la récupération du mot de passe, les sessions et l’administration sur le projet Supabase Dev avant toute mise en production.
+Les tests incluent la validation de la banque V2 et l’exécution locale des migrations avec PostgreSQL embarqué. Les tests intégrés sur Supabase Dev ont validé la connexion, les sessions, l’isolation des comptes et l’administration de la banque. Vérifier la réception des e-mails de confirmation et de récupération avant la mise en production.
 
 ## Configuration Supabase Dev
 

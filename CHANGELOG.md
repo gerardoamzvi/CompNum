@@ -20,3 +20,9 @@
 - Import atomique avec attribution des nouveaux ID par PostgreSQL et conservation des versions.
 - Liste des comptes dans l’espace administrateur protégé par Supabase.
 - Tests locaux des migrations et vérification navigateur de l’entraînement, de l’examen et de la révision non notée.
+
+## 2026-12-30 — validation Supabase Dev
+- Deux migrations appliquées sur Dev et banque V2 initialisée avec les 120 ID et versions de référence.
+- Vérification intégrée de la connexion, de la reprise, de la remise de l’examen, de la progression, de l’isolation des comptes et des droits d’administration.
+- Nettoyage des comptes jetables, de leurs sessions et du rôle administrateur temporaire.
+- La réception des e-mails de confirmation et de récupération reste à vérifier avec une boîte de test.
