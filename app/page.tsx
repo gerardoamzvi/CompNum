@@ -44,15 +44,17 @@ export default async function Home() {
       <h2>Thèmes</h2>
       <ul className="topic-grid">{Object.entries(topics).map(([id, label]) => {
         const stats = progress?.topics.find(topic => topic.id === id);
-        const total = questions.filter(question => question.active && question.topic === id).length;
+        const total = stats?.eligible ?? questions.filter(question => question.active && question.topic === id).length;
+        const detail = stats
+          ? `${stats.covered} sur ${total} questions notées tentées${stats.attempts ? ' · ' + rate(stats.correct, stats.attempts) + ' de réussite' : ''}`
+          : `${total} ${total === 1 ? 'question' : 'questions'}`;
         return <li key={id}>
           <Link className="topic" href={'/quiz?topic=' + id}>
-            <span className="topic-name">{label}</span>
+            <span className="topic-name">{label}{' '}
+              <span className="topic-detail" aria-hidden="true" title={detail}>({stats ? stats.covered + '/' : ''}{total})</span>
+              <span className="sr-only">, {detail}</span>
+            </span>
             <ChevronRight size={16} aria-hidden />
-            <span className="topic-detail">{total} {total === 1 ? 'question' : 'questions'}</span>
-            {stats && <span className="topic-detail">
-              {stats.covered}/{stats.eligible} notées tentées{stats.attempts > 0 && ' · ' + rate(stats.correct, stats.attempts)}
-            </span>}
           </Link>
         </li>;
       })}</ul>

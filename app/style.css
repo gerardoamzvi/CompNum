@@ -57,13 +57,13 @@ section, footer { margin-top: 32px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
 .progress-figures { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .progress-figures p { margin: 0; }
-.topic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.topic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .topic-grid li { min-width: 0; padding: 0; }
-.topic { display: grid; grid-template-columns: minmax(0, 1fr) 16px; row-gap: 3px; column-gap: 8px;
-  align-content: start; height: 100%; min-height: 76px; padding: 11px 12px; border: 1px solid var(--line);
-  border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.topic { display: grid; grid-template-columns: minmax(0, 1fr) 16px; column-gap: 6px;
+  align-items: center; height: 100%; min-height: 44px; padding: 6px 9px; border: 1px solid var(--line);
+  border-radius: 6px; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
 .topic-name { font-weight: 650; line-height: 1.25; }
-.topic-detail { grid-column: 1 / -1; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.topic-detail { color: var(--muted); font-size: .82rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .topic svg { color: var(--muted); margin-top: 2px; }
 .topic:hover, nav a:hover { background: var(--hover); }
 @media (min-width: 480px) {
