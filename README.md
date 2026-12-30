@@ -27,7 +27,7 @@ Les tests incluent la validation de la banque V2 et l’exécution locale des mi
 2. Appliquer les fichiers de `supabase/migrations/` dans l’ordre sur Dev. Les exécuter une fois chacun via le SQL Editor ou un CLI Supabase relié au bon projet. Le fichier `supabase/001_initial.sql` est le prototype livré à l’origine et les nouvelles migrations sont autonomes.
 3. Dans Supabase Auth, autoriser `http://localhost:3000/auth/callback` pour la confirmation et la récupération de compte. Configurer l’URL de site selon l’environnement.
 4. Créer le compte du propriétaire via Supabase Auth, relever son UUID et l’ajouter depuis le SQL Editor à `public.compnum_admins` avec `insert into public.compnum_admins (user_id) values ('UUID_DU_COMPTE');`.
-5. Se connecter dans CompNum, ouvrir **Compte → Administration** et initialiser la banque V2 de référence. Elle conserve les IDs 1 à 120. Les nouvelles questions reçoivent leur ID de PostgreSQL, à partir de 121.
+5. Se connecter dans CompNum, ouvrir **Compte → Administration** et initialiser la banque V2 de référence. Elle conserve les IDs fournis pour la banque de référence. Les imports de nouvelles questions utilisent la séquence PostgreSQL.
 
 ## Git et déploiement
 
@@ -37,7 +37,7 @@ Sur Vercel, utiliser `main` comme branche Production et définir les variables p
 
 ## Banque de questions
 
-La référence est `data/questions.json`. La banque contient 120 questions, dont 114 notées et 6 consultables en révision non notée. Le score compare exactement l’ensemble des choix aux réponses proposées. Les questions 3, 12 et 20 ont été relues à partir des fiches de cours et de références techniques ou pédagogiques. Leurs énoncés et leurs options restent ceux des annales.
+La référence est `data/questions.json`. La banque contient 150 questions, dont 23 annales et 127 questions d’entraînement. Les 144 questions notées sont éligibles à l’examen blanc de 60 questions et les 6 autres restent en révision non notée. Le score compare exactement l’ensemble des choix aux réponses proposées. Les questions 3, 12 et 20 ont été relues à partir des fiches de cours et de références techniques ou pédagogiques. Leurs énoncés et leurs options restent ceux des annales.
 
 ## Apparence
 

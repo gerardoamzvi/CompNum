@@ -58,7 +58,7 @@
     ],
     "officialAnswerKeyAvailable": false,
     "notes": "La numérotation désigne les pages visibles du PDF de cours pour coursePages et les numéros imprimés de l'annale pour originalNumber. Les corrections sont déduites du cours et de connaissances vérifiées. Les annotations manuscrites ne sont pas un corrigé officiel. Les consignes générales et le barème ne sont pas visibles. En mode entraînement, aucune présomption de nombre de bonnes réponses n'est affichée. Les questions ambiguës restent disponibles en révision mais sont exclues par défaut du score de simulation.",
-    "courseBasedNewQuestions": 97,
+    "courseBasedNewQuestions": 127,
     "coursePageCount": 180
   },
   "questions": [
@@ -6642,15 +6642,1709 @@
       ],
       "correctionStatus": "proposee",
       "scoringMode": "exact_set"
+    },
+    {
+      "id": 121,
+      "legacyId": "cours-098",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "intro",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une étudiante s’exerce sur Pix depuis son profil personnel. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Elle peut développer ses compétences avant de passer la certification.",
+          "correct": true,
+          "explanation": "Le profil Pix permet de s’entraîner avant une session de certification."
+        },
+        {
+          "id": "B",
+          "text": "Son score d’entraînement constitue déjà un certificat.",
+          "correct": false,
+          "explanation": "La certification correspond à une évaluation distincte."
+        },
+        {
+          "id": "C",
+          "text": "La session de certification sert à faire reconnaître un niveau de compétences.",
+          "correct": true,
+          "explanation": "Elle permet d’obtenir un résultat certifié."
+        },
+        {
+          "id": "D",
+          "text": "Elle doit d’abord valider l’examen de culture numérique pour s’entraîner.",
+          "correct": false,
+          "explanation": "L’entraînement Pix n’est pas conditionné à la validation de cet examen."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "takeaway": "S’exercer sur Pix et passer la certification sont deux démarches distinctes.",
+      "coursePages": [
+        1,
+        2,
+        3
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://pix.fr/support/enseignement-sup/etudiant-e/la-certification-pix-cest-quoi/"
+      ]
+    },
+    {
+      "id": 122,
+      "legacyId": "cours-099",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "intro",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Quelle affirmation décrit le passage du C2i à Pix ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pix est une nouvelle appellation de Moodle.",
+          "correct": false,
+          "explanation": "Moodle est une plateforme pédagogique."
+        },
+        {
+          "id": "B",
+          "text": "Pix a remplacé le C2i.",
+          "correct": true,
+          "explanation": "Les fiches de cours situent Pix dans la continuité du C2i."
+        },
+        {
+          "id": "C",
+          "text": "Le C2i est une épreuve qui se passe après la certification Pix.",
+          "correct": false,
+          "explanation": "Ce sont deux dispositifs successifs."
+        },
+        {
+          "id": "D",
+          "text": "Pix est le nom du portail d’inscription à l’université.",
+          "correct": false,
+          "explanation": "Le rôle de Pix concerne les compétences numériques."
+        }
+      ],
+      "correctOptionIds": [
+        "B"
+      ],
+      "takeaway": "Pix a remplacé le C2i dans le dispositif français de certification des compétences numériques.",
+      "coursePages": [
+        1,
+        2,
+        3
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://pix.fr/support/enseignement-sup/etudiant-e/la-certification-pix-cest-quoi/"
+      ]
+    },
+    {
+      "id": 123,
+      "legacyId": "cours-100",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "intro",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Parmi les situations suivantes, lesquelles illustrent des compétences numériques ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Acheter un ordinateur plus récent sans changer sa façon de travailler.",
+          "correct": false,
+          "explanation": "Posséder du matériel ne démontre pas à lui seul une compétence."
+        },
+        {
+          "id": "B",
+          "text": "Contrôler la fiabilité des sources d’un travail de recherche.",
+          "correct": true,
+          "explanation": "Savoir évaluer une information est une compétence numérique."
+        },
+        {
+          "id": "C",
+          "text": "Connaître par cœur le nom des marques de son matériel.",
+          "correct": false,
+          "explanation": "Cela ne démontre pas un savoir-faire numérique dans cette situation."
+        },
+        {
+          "id": "D",
+          "text": "Organiser le partage d’un document avec des droits adaptés.",
+          "correct": true,
+          "explanation": "Le partage et la gestion des accès relèvent du travail numérique."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "D"
+      ],
+      "takeaway": "Les compétences numériques couvrent aussi la recherche d’information et le travail collaboratif.",
+      "coursePages": [
+        1,
+        2,
+        3
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 124,
+      "legacyId": "cours-101",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "intro",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "À quoi sert une évaluation de positionnement avant une formation au numérique ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Repérer les compétences déjà maîtrisées et celles à travailler.",
+          "correct": true,
+          "explanation": "Le positionnement donne un point de départ à l’apprentissage."
+        },
+        {
+          "id": "B",
+          "text": "Attribuer les droits d’accès aux fichiers de cours.",
+          "correct": false,
+          "explanation": "La gestion des droits ne dépend pas d’une évaluation de compétences."
+        },
+        {
+          "id": "C",
+          "text": "Délivrer automatiquement une certification officielle.",
+          "correct": false,
+          "explanation": "Le positionnement et la certification n’ont pas la même fonction."
+        },
+        {
+          "id": "D",
+          "text": "Prouver que toutes les personnes évaluées ont le même niveau.",
+          "correct": false,
+          "explanation": "Le positionnement sert justement à distinguer les acquis."
+        }
+      ],
+      "correctOptionIds": [
+        "A"
+      ],
+      "takeaway": "Un positionnement mesure des acquis et aide à choisir les points à travailler.",
+      "coursePages": [
+        1,
+        2,
+        3
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 125,
+      "legacyId": "cours-102",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "fichiers",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un document est marqué « caché ». Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le document devient illisible sans clé.",
+          "correct": false,
+          "explanation": "Cet attribut ne chiffre pas le document."
+        },
+        {
+          "id": "B",
+          "text": "Il peut réapparaître en activant l’affichage des fichiers cachés.",
+          "correct": true,
+          "explanation": "Ce réglage de l’interface peut montrer les fichiers cachés."
+        },
+        {
+          "id": "C",
+          "text": "Ses permissions continuent de s’appliquer.",
+          "correct": true,
+          "explanation": "L’attribut ne remplace pas le contrôle d’accès."
+        },
+        {
+          "id": "D",
+          "text": "Son propriétaire change lorsqu’il devient caché.",
+          "correct": false,
+          "explanation": "La propriété du fichier est une métadonnée distincte."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "L’attribut « caché » agit sur l’affichage du fichier, pas sur sa confidentialité.",
+      "coursePages": [
+        18,
+        19,
+        20
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 126,
+      "legacyId": "cours-103",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "fichiers",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Quel est le sens du droit x sur un répertoire Linux ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Modifier le contenu de tous les fichiers qu’il contient.",
+          "correct": false,
+          "explanation": "Les fichiers ont leurs propres droits."
+        },
+        {
+          "id": "B",
+          "text": "Lister ses entrées même sans droit de lecture.",
+          "correct": false,
+          "explanation": "La liste des noms dépend du droit de lecture du répertoire."
+        },
+        {
+          "id": "C",
+          "text": "Traverser le répertoire pour accéder à un chemin connu, selon les autres droits.",
+          "correct": true,
+          "explanation": "Le droit de traversée ne donne pas les autres autorisations."
+        },
+        {
+          "id": "D",
+          "text": "Devenir propriétaire du répertoire.",
+          "correct": false,
+          "explanation": "Le droit de traversée ne change pas le propriétaire."
+        }
+      ],
+      "correctOptionIds": [
+        "C"
+      ],
+      "takeaway": "Le droit x sur un répertoire permet de le traverser. Le droit r sert à en lister les entrées.",
+      "coursePages": [
+        18,
+        19,
+        21,
+        22
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 127,
+      "legacyId": "cours-104",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "fichiers",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un dossier partagé doit être modifiable par les enseignants et consultable par les étudiants. Quels réglages sont adaptés ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Accorder au groupe des enseignants le droit de modifier les documents.",
+          "correct": true,
+          "explanation": "Le droit d’écriture correspond à leur besoin."
+        },
+        {
+          "id": "B",
+          "text": "Donner le droit d’écriture à tous les comptes pour faciliter la consultation.",
+          "correct": false,
+          "explanation": "Lire un document ne requiert pas le droit de le modifier."
+        },
+        {
+          "id": "C",
+          "text": "Masquer le dossier à la place du réglage des permissions.",
+          "correct": false,
+          "explanation": "Un attribut de visibilité ne contrôle pas les accès."
+        },
+        {
+          "id": "D",
+          "text": "Accorder au groupe des étudiants la lecture et les droits nécessaires pour atteindre le dossier.",
+          "correct": true,
+          "explanation": "La lecture et la traversée permettent la consultation sans donner le droit d’écriture."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "Une ACL peut accorder des droits différents à deux groupes sur une même ressource.",
+      "coursePages": [
+        18,
+        19,
+        21,
+        23
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 128,
+      "legacyId": "cours-105",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "fichiers",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un fichier est chiffré et soumis à une ACL. Quelles affirmations sont possibles ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Un compte peut avoir le droit de lire le fichier mais ne pas disposer de la clé.",
+          "correct": true,
+          "explanation": "Les permissions règlent l’accès au fichier, pas la possession de la clé."
+        },
+        {
+          "id": "B",
+          "text": "Le droit de lecture déchiffre automatiquement le fichier dans tous les cas.",
+          "correct": false,
+          "explanation": "Il faut aussi un mécanisme et une clé de déchiffrement valides."
+        },
+        {
+          "id": "C",
+          "text": "Les permissions du fichier restent utiles même si le contenu est chiffré.",
+          "correct": true,
+          "explanation": "L’ACL contrôle notamment qui accède au fichier ou peut le modifier."
+        },
+        {
+          "id": "D",
+          "text": "Rendre le fichier visible dans l’explorateur suffit pour retrouver son texte clair.",
+          "correct": false,
+          "explanation": "La visibilité ne déchiffre pas le contenu."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "takeaway": "Être autorisé à lire le fichier chiffré et disposer de la clé pour retrouver le texte clair sont deux conditions différentes.",
+      "coursePages": [
+        18,
+        19,
+        23,
+        25
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 129,
+      "legacyId": "cours-106",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "fichiers",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Sur Linux, un fichier vous appartient. Que peut expliquer l’impossibilité de le supprimer dans un dossier partagé ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "L’absence de droit d’exécution sur le fichier, à elle seule.",
+          "correct": false,
+          "explanation": "Exécuter le contenu du fichier et supprimer l’entrée du dossier sont deux opérations différentes."
+        },
+        {
+          "id": "B",
+          "text": "L’absence du droit d’écriture sur le répertoire qui contient le fichier.",
+          "correct": true,
+          "explanation": "La suppression nécessite normalement de pouvoir modifier le répertoire parent."
+        },
+        {
+          "id": "C",
+          "text": "Le fait que le fichier ait une extension inhabituelle.",
+          "correct": false,
+          "explanation": "Une extension ne fixe pas les droits de suppression."
+        },
+        {
+          "id": "D",
+          "text": "Le fait que le fichier ne soit pas ouvert.",
+          "correct": false,
+          "explanation": "Ouvrir le fichier n’accorde aucun droit supplémentaire sur le répertoire."
+        }
+      ],
+      "correctOptionIds": [
+        "B"
+      ],
+      "takeaway": "Supprimer un fichier modifie l’entrée qui le désigne dans son répertoire parent.",
+      "coursePages": [
+        18,
+        19,
+        21,
+        22
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 130,
+      "legacyId": "cours-107",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "rgpd",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une liste d’étudiants remplace les noms par des codes. Le secrétariat conserve une table de correspondance. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le retrait des noms rend nécessairement les données anonymes.",
+          "correct": false,
+          "explanation": "Il faut tenir compte des informations permettant une réidentification."
+        },
+        {
+          "id": "B",
+          "text": "La table permet encore de retrouver l’identité associée à un code.",
+          "correct": true,
+          "explanation": "Les personnes restent identifiables pour qui peut utiliser la table."
+        },
+        {
+          "id": "C",
+          "text": "La liste peut donc encore contenir des données personnelles.",
+          "correct": true,
+          "explanation": "Une identification indirecte suffit."
+        },
+        {
+          "id": "D",
+          "text": "Seules les informations comportant un nom et un prénom sont personnelles.",
+          "correct": false,
+          "explanation": "Un identifiant indirect peut aussi identifier une personne."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "Des codes reliés aux personnes par une table de correspondance relèvent de la pseudonymisation.",
+      "coursePages": [
+        128,
+        132,
+        133
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"
+      ]
+    },
+    {
+      "id": 131,
+      "legacyId": "cours-108",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "rgpd",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une association crée un formulaire pour envoyer le lieu et l’heure d’un atelier. Quelles décisions respectent le principe de minimisation ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Demander une adresse e-mail si elle est nécessaire pour prévenir les inscrits.",
+          "correct": true,
+          "explanation": "La donnée correspond à l’objectif de communication."
+        },
+        {
+          "id": "B",
+          "text": "Exiger une copie de la carte d’identité au cas où elle serait utile plus tard.",
+          "correct": false,
+          "explanation": "Dans ce cas, le besoin n’est pas établi."
+        },
+        {
+          "id": "C",
+          "text": "Demander la liste des contacts de tous les inscrits.",
+          "correct": false,
+          "explanation": "Le carnet d’adresses ne sert pas à prévenir la personne inscrite."
+        },
+        {
+          "id": "D",
+          "text": "Retirer les champs dont l’absence ne gêne ni l’organisation ni l’envoi.",
+          "correct": true,
+          "explanation": "Limiter les champs à ceux qui sont nécessaires applique ce principe."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "La minimisation consiste à recueillir uniquement les données nécessaires à l’objectif annoncé.",
+      "coursePages": [
+        132,
+        133,
+        134,
+        135
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"
+      ]
+    },
+    {
+      "id": 132,
+      "legacyId": "cours-109",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "rgpd",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un site annonce traiter les coordonnées pour gérer une inscription. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le fait qu’une donnée soit déjà disponible autorise tous les usages ultérieurs.",
+          "correct": false,
+          "explanation": "La disponibilité technique ne rend pas un autre usage automatiquement licite."
+        },
+        {
+          "id": "B",
+          "text": "Gérer l’inscription est un exemple de finalité.",
+          "correct": true,
+          "explanation": "La finalité répond à la question « pour quoi faire ? »."
+        },
+        {
+          "id": "C",
+          "text": "La finalité est l’endroit où la base de données est hébergée.",
+          "correct": false,
+          "explanation": "Le lieu de stockage est une caractéristique technique, distincte du but."
+        },
+        {
+          "id": "D",
+          "text": "Réutiliser les coordonnées pour une autre campagne demande d’examiner si cet usage est permis.",
+          "correct": true,
+          "explanation": "Un usage supplémentaire peut soulever d’autres exigences."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "D"
+      ],
+      "takeaway": "Une finalité décrit l’objectif du traitement. Une nouvelle utilisation doit être examinée au regard de cet objectif et du cadre applicable.",
+      "coursePages": [
+        132,
+        133,
+        134,
+        135
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"
+      ]
+    },
+    {
+      "id": 133,
+      "legacyId": "cours-110",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "rgpd",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une personne retrouve une date inexacte dans les données que détient un service à son sujet. Quel droit correspond précisément à sa demande de correction ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le droit d’accès.",
+          "correct": false,
+          "explanation": "L’accès permet notamment de prendre connaissance des données."
+        },
+        {
+          "id": "B",
+          "text": "Le droit à la portabilité.",
+          "correct": false,
+          "explanation": "La portabilité vise la récupération de certaines données dans un format réutilisable."
+        },
+        {
+          "id": "C",
+          "text": "Le droit d’opposition.",
+          "correct": false,
+          "explanation": "L’opposition vise certains traitements, selon les conditions applicables."
+        },
+        {
+          "id": "D",
+          "text": "Le droit de rectification.",
+          "correct": true,
+          "explanation": "La demande consiste à corriger une donnée inexacte."
+        }
+      ],
+      "correctOptionIds": [
+        "D"
+      ],
+      "takeaway": "Le droit de rectification permet de demander la correction de données personnelles inexactes.",
+      "coursePages": [
+        132,
+        134,
+        135,
+        136
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"
+      ]
+    },
+    {
+      "id": 134,
+      "legacyId": "cours-111",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "rgpd",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une liste nominative a servi à organiser un évènement terminé. Que convient-il de vérifier avant de la conserver ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "S’il reste un motif valable pour conserver les informations identifiantes.",
+          "correct": true,
+          "explanation": "La conservation doit être justifiée par une finalité ou une autre exigence applicable."
+        },
+        {
+          "id": "B",
+          "text": "Si le fichier est assez léger pour être conservé indéfiniment.",
+          "correct": false,
+          "explanation": "La taille du fichier ne justifie pas la conservation."
+        },
+        {
+          "id": "C",
+          "text": "S’il suffit de garder des statistiques dont on ne peut pas retrouver les personnes.",
+          "correct": true,
+          "explanation": "Des résultats réellement anonymes peuvent répondre à un besoin sans conserver la liste nominative."
+        },
+        {
+          "id": "D",
+          "text": "Si changer le nom du fichier suffit à rendre les données anonymes.",
+          "correct": false,
+          "explanation": "Renommer le fichier ne modifie pas les données qu’il contient."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "takeaway": "La durée de conservation dépend de l’objectif et des éventuelles obligations applicables.",
+      "coursePages": [
+        132,
+        133,
+        134,
+        135
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set",
+      "referenceUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"
+      ]
+    },
+    {
+      "id": 135,
+      "legacyId": "cours-112",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "blockchain",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "single",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Deux nœuds reçoivent plusieurs transactions valides dans un ordre différent. Que permet le consensus ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Faire en sorte que tous les messages arrivent simultanément.",
+          "correct": false,
+          "explanation": "Le réseau peut distribuer les messages à des moments différents."
+        },
+        {
+          "id": "B",
+          "text": "Remplacer la vérification des transactions par un vote sans règles.",
+          "correct": false,
+          "explanation": "Les participants appliquent des règles de validation et de consensus."
+        },
+        {
+          "id": "C",
+          "text": "Faire converger les participants vers un historique accepté selon les règles du réseau.",
+          "correct": true,
+          "explanation": "Le consensus traite le désaccord sur l’ordre ou l’état à retenir."
+        },
+        {
+          "id": "D",
+          "text": "Cacher automatiquement les montants à tous les participants.",
+          "correct": false,
+          "explanation": "Le consensus ne garantit pas la confidentialité."
+        }
+      ],
+      "correctOptionIds": [
+        "C"
+      ],
+      "takeaway": "Les règles de consensus servent à retenir un historique commun malgré des observations locales différentes.",
+      "coursePages": [
+        111,
+        112,
+        114,
+        115
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 136,
+      "legacyId": "cours-113",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "blockchain",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Sur la blockchain publique étudiée, on connaît une adresse et on observe ses transactions. Quelles conclusions peut-on tirer ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "L’historique public permet de suivre les opérations visibles liées à l’adresse.",
+          "correct": true,
+          "explanation": "La visibilité suit les règles de ce registre public."
+        },
+        {
+          "id": "B",
+          "text": "Connaître l’adresse donne automatiquement le contrôle des fonds.",
+          "correct": false,
+          "explanation": "Autoriser une opération requiert la clé privée appropriée."
+        },
+        {
+          "id": "C",
+          "text": "Toute adresse affiche directement le nom civil de son détenteur.",
+          "correct": false,
+          "explanation": "Une adresse seule ne suffit pas à établir une identité civile."
+        },
+        {
+          "id": "D",
+          "text": "Une même transaction peut être consultée par d’autres participants sans qu’ils puissent déplacer les fonds.",
+          "correct": true,
+          "explanation": "La lisibilité du registre et l’autorisation d’un transfert sont deux propriétés distinctes."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "Observer une adresse et ses opérations ne donne ni l’identité civile de son détenteur ni le pouvoir de signer pour lui.",
+      "coursePages": [
+        115,
+        116,
+        117,
+        118
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 137,
+      "legacyId": "cours-114",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "blockchain",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "À propos de l’empreinte du bloc précédent, quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Elle remplace l’adresse du destinataire de chaque transaction.",
+          "correct": false,
+          "explanation": "L’adresse et le lien entre blocs ont des rôles différents."
+        },
+        {
+          "id": "B",
+          "text": "Elle rattache un bloc à celui qui le précède.",
+          "correct": true,
+          "explanation": "Le bloc référence ainsi l’état précédent de la chaîne."
+        },
+        {
+          "id": "C",
+          "text": "Modifier le contenu d’un ancien bloc peut rendre incohérente la référence au bloc dans la suite de la chaîne.",
+          "correct": true,
+          "explanation": "La référence repose sur l’empreinte du contenu antérieur."
+        },
+        {
+          "id": "D",
+          "text": "Elle permet à elle seule de rendre toutes les transactions confidentielles.",
+          "correct": false,
+          "explanation": "Une empreinte est un moyen de contrôle, pas un chiffrement des transactions."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "L’empreinte du bloc précédent sert à relier les blocs et à rendre une modification passée détectable.",
+      "coursePages": [
+        111,
+        112,
+        114
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 138,
+      "legacyId": "cours-115",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "blockchain",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un portefeuille n’est plus disponible après une panne. Qu’est-ce qui conditionne la possibilité d’autoriser à nouveau un transfert ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le nombre de machines qui ont publié une copie de la transaction précédente.",
+          "correct": false,
+          "explanation": "La réplication du registre ne restitue pas l’accès au portefeuille."
+        },
+        {
+          "id": "B",
+          "text": "L’existence d’une sauvegarde permettant de retrouver la clé ou l’accès au portefeuille.",
+          "correct": true,
+          "explanation": "Une sauvegarde exploitable peut rétablir la capacité de signer."
+        },
+        {
+          "id": "C",
+          "text": "Le téléchargement d’une copie publique du registre.",
+          "correct": false,
+          "explanation": "La copie publique ne contient pas la clé privée."
+        },
+        {
+          "id": "D",
+          "text": "La disponibilité d’un autre appareil déjà capable de signer pour ce portefeuille.",
+          "correct": true,
+          "explanation": "Perdre un seul appareil ne fait pas perdre l’accès si un autre reste utilisable."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "D"
+      ],
+      "takeaway": "Dans le modèle étudié, retrouver la maîtrise des clés est nécessaire pour autoriser de nouvelles opérations.",
+      "coursePages": [
+        115,
+        116,
+        117
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 139,
+      "legacyId": "cours-116",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "information",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Quatre sites reprennent mot pour mot une dépêche. Que peut-on affirmer ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ces quatre reprises peuvent provenir d’une seule source.",
+          "correct": true,
+          "explanation": "La formulation identique peut s’expliquer par la reprise d’une même dépêche."
+        },
+        {
+          "id": "B",
+          "text": "Quatre sites suffisent à établir quatre confirmations indépendantes.",
+          "correct": false,
+          "explanation": "L’indépendance doit être vérifiée."
+        },
+        {
+          "id": "C",
+          "text": "Il est utile de retrouver la dépêche originale et de chercher une confirmation indépendante.",
+          "correct": true,
+          "explanation": "Cette démarche identifie l’origine et améliore le recoupement."
+        },
+        {
+          "id": "D",
+          "text": "La présence du même texte prouve que la dépêche est fausse.",
+          "correct": false,
+          "explanation": "La répétition seule ne prouve ni le vrai ni le faux."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "takeaway": "Le nombre de publications ne donne pas le nombre de sources indépendantes.",
+      "coursePages": [
+        138,
+        143,
+        144,
+        146
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 140,
+      "legacyId": "cours-117",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "information",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une photo d’inondation est présentée comme prise ce matin à Grenoble. Quelles vérifications sont utiles ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Retenir la légende de la publication la plus partagée comme preuve du lieu.",
+          "correct": false,
+          "explanation": "La popularité ne constitue pas un élément de preuve."
+        },
+        {
+          "id": "B",
+          "text": "Chercher si l’image a été publiée avant l’événement annoncé.",
+          "correct": true,
+          "explanation": "Une apparition antérieure peut contredire la date proposée."
+        },
+        {
+          "id": "C",
+          "text": "Conserver la légende si l’image ne présente aucune trace visible de montage.",
+          "correct": false,
+          "explanation": "Une image authentique peut recevoir une fausse légende."
+        },
+        {
+          "id": "D",
+          "text": "Comparer les éléments du décor avec ceux du lieu annoncé.",
+          "correct": true,
+          "explanation": "Le décor peut fournir des indices pour vérifier l’origine."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "D"
+      ],
+      "takeaway": "Une image authentique peut tromper si elle est replacée dans un autre lieu ou à une autre date.",
+      "coursePages": [
+        143,
+        144,
+        146,
+        147
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 141,
+      "legacyId": "cours-118",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "information",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un article cite une étude. Comment vérifier que l’étude soutient réellement le titre de l’article ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "S’arrêter au prestige de l’université mentionnée.",
+          "correct": false,
+          "explanation": "L’affiliation ne garantit pas la fidélité du résumé."
+        },
+        {
+          "id": "B",
+          "text": "Vérifier uniquement que le titre de l’étude contient les mêmes mots.",
+          "correct": false,
+          "explanation": "Des mots communs ne suffisent pas à confirmer une conclusion."
+        },
+        {
+          "id": "C",
+          "text": "Consulter l’étude originale et comparer la population étudiée à celle annoncée dans l’article.",
+          "correct": true,
+          "explanation": "La portée de l’étude dépend notamment de la population observée."
+        },
+        {
+          "id": "D",
+          "text": "Comparer la conclusion de l’article aux résultats et aux limites de l’étude.",
+          "correct": true,
+          "explanation": "Le titre peut généraliser ou exagérer ce qui est établi."
+        }
+      ],
+      "correctOptionIds": [
+        "C",
+        "D"
+      ],
+      "takeaway": "Il faut comparer l’affirmation au document cité, à sa population et à ses résultats.",
+      "coursePages": [
+        143,
+        144,
+        148,
+        149
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 142,
+      "legacyId": "cours-119",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "information",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Une page en tête des résultats affiche la mention « Sponsorisé ». Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "La mention indique un placement publicitaire.",
+          "correct": true,
+          "explanation": "Ce signal aide à distinguer publicité et résultats ordinaires."
+        },
+        {
+          "id": "B",
+          "text": "Le moteur garantit la fiabilité des informations de la page.",
+          "correct": false,
+          "explanation": "Le placement ne constitue pas une vérification du contenu."
+        },
+        {
+          "id": "C",
+          "text": "La page est nécessairement mensongère puisqu’elle est sponsorisée.",
+          "correct": false,
+          "explanation": "L’objectif publicitaire ne suffit pas à trancher la véracité."
+        },
+        {
+          "id": "D",
+          "text": "Il reste utile de vérifier qui publie la page et quelles sources sont citées.",
+          "correct": true,
+          "explanation": "Ces vérifications s’appliquent aussi aux contenus sponsorisés."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "Un placement publicitaire informe sur le mode de présentation du résultat, pas sur sa fiabilité.",
+      "coursePages": [
+        138,
+        143,
+        144,
+        146
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 143,
+      "legacyId": "cours-120",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "stockage",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un fichier est effacé par erreur sur un stockage en miroir. Quelles solutions peuvent permettre de le retrouver ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Attendre la resynchronisation du miroir.",
+          "correct": false,
+          "explanation": "Le miroir reproduit normalement l’état courant, y compris la suppression."
+        },
+        {
+          "id": "B",
+          "text": "Restaurer une sauvegarde indépendante qui date d’avant l’effacement.",
+          "correct": true,
+          "explanation": "Une copie antérieure peut encore contenir le fichier."
+        },
+        {
+          "id": "C",
+          "text": "Récupérer une version précédente si le service l’a conservée.",
+          "correct": true,
+          "explanation": "L’historique peut fournir l’état du fichier avant sa suppression."
+        },
+        {
+          "id": "D",
+          "text": "Ajouter un nouveau disque vide au miroir après l’effacement.",
+          "correct": false,
+          "explanation": "Le disque ajouté reçoit l’état courant."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "Pour récupérer un fichier supprimé, il faut disposer d’une copie ou d’une version antérieure accessible.",
+      "coursePages": [
+        46,
+        47,
+        49,
+        52,
+        53
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 144,
+      "legacyId": "cours-121",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "stockage",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Pour restaurer une sauvegarde incrémentielle, l’un des incréments entre la copie complète et le dernier jour est manquant. Que peut-on affirmer ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le dernier incrément contient à lui seul tous les changements depuis la copie complète.",
+          "correct": false,
+          "explanation": "Ce serait le principe d’une sauvegarde différentielle."
+        },
+        {
+          "id": "B",
+          "text": "Déplacer la dernière copie sur un autre disque reconstitue l’incrément manquant.",
+          "correct": false,
+          "explanation": "Le changement de support ne recrée pas les données absentes."
+        },
+        {
+          "id": "C",
+          "text": "On peut restaurer jusqu’au dernier point disponible avant la rupture, si les copies précédentes sont valides.",
+          "correct": true,
+          "explanation": "La chaîne reste exploitable avant le maillon manquant."
+        },
+        {
+          "id": "D",
+          "text": "Les modifications enregistrées uniquement dans l’incrément perdu peuvent manquer dans la restauration.",
+          "correct": true,
+          "explanation": "Une copie ultérieure ne reprend pas forcément ces données."
+        }
+      ],
+      "correctOptionIds": [
+        "C",
+        "D"
+      ],
+      "takeaway": "La restauration incrémentielle dépend d’une chaîne de copies continues depuis la sauvegarde complète.",
+      "coursePages": [
+        46,
+        47,
+        50,
+        51
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 145,
+      "legacyId": "cours-122",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "stockage",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un ordinateur et un dossier cloud sont synchronisés. Une suppression se répercute sur les deux. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Une synchronisation n’empêche pas qu’une suppression atteigne les deux emplacements.",
+          "correct": true,
+          "explanation": "C’est une modification que le service peut propager."
+        },
+        {
+          "id": "B",
+          "text": "Deux emplacements synchronisés constituent nécessairement deux sauvegardes indépendantes.",
+          "correct": false,
+          "explanation": "Ils peuvent perdre le même état antérieur au même moment."
+        },
+        {
+          "id": "C",
+          "text": "Un historique ou une copie indépendante prise avant la suppression peut permettre une restauration.",
+          "correct": true,
+          "explanation": "La récupération dépend de la conservation d’une version antérieure."
+        },
+        {
+          "id": "D",
+          "text": "Le chiffrement des échanges empêche la synchronisation d’une suppression.",
+          "correct": false,
+          "explanation": "La sécurité du transport ne fixe pas les règles de synchronisation."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "C"
+      ],
+      "takeaway": "La synchronisation propage les modifications. La sauvegarde vise à récupérer un état antérieur.",
+      "coursePages": [
+        46,
+        49,
+        52,
+        58,
+        59
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 146,
+      "legacyId": "cours-123",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "traces",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un navigateur vide son cache sans supprimer les cookies. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "La suppression du cache efface aussi les journaux du site.",
+          "correct": false,
+          "explanation": "Ces journaux sont conservés à distance."
+        },
+        {
+          "id": "B",
+          "text": "Le navigateur peut devoir télécharger de nouveau une image de la page.",
+          "correct": true,
+          "explanation": "Une image mise en cache peut ne plus être disponible localement."
+        },
+        {
+          "id": "C",
+          "text": "Une session peut rester ouverte si le cookie correspondant est toujours valide.",
+          "correct": true,
+          "explanation": "Supprimer une ressource en cache ne supprime pas le cookie de session."
+        },
+        {
+          "id": "D",
+          "text": "Vider le cache rend automatiquement anonyme auprès des sites déjà visités.",
+          "correct": false,
+          "explanation": "Les sites peuvent avoir enregistré des données ou utiliser d’autres signaux."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "Le cache stocke des ressources pour les réutiliser. Les cookies peuvent porter des préférences ou une session.",
+      "coursePages": [
+        119,
+        120,
+        124,
+        125,
+        127
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 147,
+      "legacyId": "cours-124",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "traces",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un étudiant télécharge un document en étant connecté à son compte Moodle, puis efface son historique. Quelles traces peuvent subsister ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le fichier dans le dossier de téléchargement.",
+          "correct": true,
+          "explanation": "La suppression de l’historique n’efface pas le fichier enregistré."
+        },
+        {
+          "id": "B",
+          "text": "L’historique local supprimé doit nécessairement rester visible dans le même navigateur.",
+          "correct": false,
+          "explanation": "L’interface n’affiche normalement plus ces entrées après leur suppression."
+        },
+        {
+          "id": "C",
+          "text": "La suppression déclenche automatiquement l’effacement des logs du serveur.",
+          "correct": false,
+          "explanation": "Le navigateur ne commande pas l’effacement des journaux distants."
+        },
+        {
+          "id": "D",
+          "text": "L’événement de téléchargement associé au compte, si Moodle a journalisé l’action.",
+          "correct": true,
+          "explanation": "Un service peut conserver ses propres traces indépendamment du navigateur."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "Effacer l’historique local ne supprime ni une copie téléchargée ni les traces déjà enregistrées par le service.",
+      "coursePages": [
+        119,
+        123,
+        124,
+        126,
+        128
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 148,
+      "legacyId": "cours-125",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "traces",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Vous consultez un site via un VPN, puis vous vous connectez à votre compte sur ce site. Quelles affirmations sont exactes ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "La connexion au compte devient anonyme pour le site.",
+          "correct": false,
+          "explanation": "Le site peut rattacher l’activité au compte authentifié."
+        },
+        {
+          "id": "B",
+          "text": "Le site peut reconnaître le compte utilisé.",
+          "correct": true,
+          "explanation": "L’authentification fournit un identifiant indépendamment de l’adresse IP."
+        },
+        {
+          "id": "C",
+          "text": "Le VPN efface les cookies que le navigateur possédait déjà.",
+          "correct": false,
+          "explanation": "Le changement de trajet réseau ne supprime pas les cookies."
+        },
+        {
+          "id": "D",
+          "text": "Pour le trafic qui passe par le VPN, le site voit généralement l’adresse IP de sortie du VPN.",
+          "correct": true,
+          "explanation": "Le service reçoit le trafic depuis le point de sortie."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "D"
+      ],
+      "takeaway": "Le VPN modifie ce que le site voit du trajet réseau, mais le compte reste un moyen d’identification.",
+      "coursePages": [
+        128,
+        129,
+        130,
+        131
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 149,
+      "legacyId": "cours-126",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "securite",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Deux téléchargements portent le même nom. Quels éléments aident à choisir la version d’un logiciel à installer ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "L’éditeur ou un canal de distribution qu’il indique.",
+          "correct": true,
+          "explanation": "La provenance est un contrôle distinct du nom du fichier."
+        },
+        {
+          "id": "B",
+          "text": "Le premier résultat publicitaire, sans autre contrôle.",
+          "correct": false,
+          "explanation": "Une annonce peut pointer vers une distribution tierce."
+        },
+        {
+          "id": "C",
+          "text": "La plus petite taille de fichier, qui prouve qu’il contient moins de risques.",
+          "correct": false,
+          "explanation": "Taille et sûreté ne sont pas directement liées."
+        },
+        {
+          "id": "D",
+          "text": "La version publiée et, si elle existe, une signature ou une empreinte de référence fiable.",
+          "correct": true,
+          "explanation": "Ces indications permettent de contrôler la version et le fichier obtenu."
+        }
+      ],
+      "correctOptionIds": [
+        "A",
+        "D"
+      ],
+      "takeaway": "Vérifier la provenance et la version est utile indépendamment du nom affiché.",
+      "coursePages": [
+        60,
+        61,
+        65,
+        66,
+        67,
+        77
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
+    },
+    {
+      "id": 150,
+      "legacyId": "cours-127",
+      "version": 1,
+      "active": true,
+      "subject": "competences_numeriques",
+      "topic": "securite",
+      "subcategory": null,
+      "tags": [],
+      "difficulty": null,
+      "answerType": "multiple",
+      "origin": "entrainement_cours",
+      "originalNumber": null,
+      "photo": null,
+      "prompt": "Un service devient inaccessible pendant un afflux de requêtes. Il revient ensuite, sans disparition de fichiers. Que peut-on conclure ?",
+      "selection": "multiple_possible",
+      "options": [
+        {
+          "id": "A",
+          "text": "Le retour du service prouve qu’aucun incident n’a eu lieu.",
+          "correct": false,
+          "explanation": "Un incident de disponibilité peut être temporaire."
+        },
+        {
+          "id": "B",
+          "text": "Le symptôme principal décrit est une perte de disponibilité.",
+          "correct": true,
+          "explanation": "Les utilisateurs ne pouvaient plus accéder au service."
+        },
+        {
+          "id": "C",
+          "text": "Il faut d’autres éléments pour conclure à une fuite de données.",
+          "correct": true,
+          "explanation": "Une saturation seule ne démontre pas une divulgation."
+        },
+        {
+          "id": "D",
+          "text": "L’incident prouve que tous les fichiers ont été chiffrés.",
+          "correct": false,
+          "explanation": "Le symptôme ne permet pas de déduire ce mécanisme."
+        }
+      ],
+      "correctOptionIds": [
+        "B",
+        "C"
+      ],
+      "takeaway": "L’indisponibilité est une atteinte à l’accès au service. Elle ne suffit pas à démontrer un vol ou une perte de données.",
+      "coursePages": [
+        68,
+        69,
+        73,
+        74,
+        77
+      ],
+      "correctionStatus": "proposee",
+      "scoringMode": "exact_set"
     }
   ],
   "counts": {
-    "total": 120,
+    "total": 150,
     "annale": 23,
-    "entrainement": 97,
-    "single": 28,
-    "multiple": 92,
-    "examEligible": 114,
+    "entrainement": 127,
+    "single": 34,
+    "multiple": 116,
+    "examEligible": 144,
     "reviewOnly": 6
   },
   "quizConfiguration": {
@@ -6666,7 +8360,7 @@
   "idPolicy": {
     "type": "integer",
     "scope": "global_question_bank",
-    "nextIdHint": 121,
+    "nextIdHint": 151,
     "immutable": true,
     "reuseDeletedIds": false,
     "assignment": "database_sequence",

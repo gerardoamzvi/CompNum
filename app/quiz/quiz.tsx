@@ -12,16 +12,18 @@ export const modeLabels: Record<Mode, string> = {
   errors: 'Erreurs à refaire', review: 'Révision non notée',
 };
 
-export default function Quiz({ topics, initialTopic, initialMode, initialSession, personal }: {
+export default function Quiz({ topics, initialTopic, initialMode, initialSession, personal, bankSize }: {
   topics: Record<string, string>;
   initialTopic: string;
   initialMode: Mode;
   initialSession: Session | null;
   personal: boolean;
+  bankSize: number;
 }) {
   const [mode, setMode] = useState(initialMode);
   const [topic, setTopic] = useState(initialTopic);
-  const [size, setSize] = useState(10);
+  const maxSize = Math.max(1, bankSize);
+  const [size, setSize] = useState(Math.min(10, maxSize));
   const [session, setSession] = useState(initialSession);
   const firstUnanswered = initialSession?.questions.findIndex(item => !initialSession.answers[item.id]) ?? 0;
   const [index, setIndex] = useState(Math.max(0, firstUnanswered));
@@ -88,7 +90,7 @@ export default function Quiz({ topics, initialTopic, initialMode, initialSession
           <option value="">Tous les thèmes</option>
           {Object.entries(topics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select></label>
-        <label>Nombre de questions souhaité<input type="number" min={1} max={120} value={size}
+        <label>Nombre de questions souhaité<input type="number" min={1} max={maxSize} value={size}
           required onChange={event => setSize(event.target.valueAsNumber)} /></label>
       </>}
       <button disabled={pending}>{pending ? 'Préparation…' : 'Commencer'}</button>

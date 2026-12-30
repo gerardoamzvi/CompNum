@@ -33,7 +33,7 @@ test('Les migrations isolent les données, préservent les versions et importent
 
     await assert.rejects(runImport(bank.questions, true, student), /administrateur/);
     const reviewedIds = [3, 12, 20];
-    const originalQuestions = bank.questions.map(question => {
+    const originalQuestions = bank.questions.slice(0, 120).map(question => {
       if (!reviewedIds.includes(question.id)) return question;
       const { referenceUrls, ...original } = question;
       return { ...original, version: 1, correctionStatus: 'interpretation_a_verifier', scoringMode: 'review_only' };
@@ -53,6 +53,7 @@ test('Les migrations isolent les données, préservent les versions et importent
       ]);
     }
     await db.exec('set role service_role');
+    await runImport(bank.questions.slice(120));
     const actualBank = await db.query('select payload from public.question_bank order by id');
     assert.deepEqual(actualBank.rows.map(row => row.payload), bank.questions);
     assert.deepEqual((await db.query('select id from public.question_bank order by id')).rows.map(row => row.id),
@@ -62,8 +63,8 @@ test('Les migrations isolent les données, préservent les versions et importent
     const newQuestion = { ...bank.questions[0], id: 850, legacyId: 'test-nouveau' };
     await runImport([edited, newQuestion]);
     const created = await db.query('select id, payload from public.question_bank where legacy_id = $1', [newQuestion.legacyId]);
-    assert.equal(created.rows[0].id, 121);
-    assert.equal(created.rows[0].payload.id, 121);
+    assert.equal(created.rows[0].id, 151);
+    assert.equal(created.rows[0].payload.id, 151);
     await assert.rejects(runImport([
       { ...newQuestion, id: 860, legacyId: 'test-annulation' },
       { ...edited, takeaway: 'Version inchangée.' },

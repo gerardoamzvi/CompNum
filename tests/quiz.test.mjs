@@ -5,9 +5,11 @@ import { eligible, grade, publicQuestion, shuffle, statistics } from '../lib/qui
 
 const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8'));
 
-test('La banque contient les 120 ID uniques, dont 114 notés et 6 à vérifier', () => {
-  assert.deepEqual(bank.questions.map(question => question.id), Array.from({ length: 120 }, (_, index) => index + 1));
-  assert.equal(eligible(bank.questions, 'exam', {}).length, 114);
+test('La banque contient les 150 ID uniques, dont 144 notés et 6 à vérifier', () => {
+  assert.deepEqual(bank.questions.map(question => question.id), Array.from({ length: 150 }, (_, index) => index + 1));
+  assert.equal(eligible(bank.questions, 'exam', {}).length, 144);
+  assert.equal(bank.questions.filter(question => question.origin === 'entrainement_cours').length, 127);
+  assert.equal(new Set(bank.questions.map(question => question.legacyId)).size, 150);
   assert.deepEqual(eligible(bank.questions, 'review', {}).map(question => question.id), [7, 9, 11, 15, 16, 21]);
   for (const question of bank.questions) {
     assert.ok(bank.topics[question.topic]);
@@ -41,7 +43,7 @@ test('Le DTO public ne contient aucune correction', () => {
 test('Les filtres et statistiques distinguent tentatives et couverture', () => {
   const progress = { 1: { correct: false, date: '2026-12-30' } };
   assert.deepEqual(eligible(bank.questions, 'errors', progress).map(question => question.id), [1]);
-  assert.equal(eligible(bank.questions, 'unseen', progress).length, 113);
+  assert.equal(eligible(bank.questions, 'unseen', progress).length, 143);
   assert.deepEqual(statistics(bank.questions, [{ id: 1, correct: false }, { id: 1, correct: true }]),
-    { attempts: 2, correct: 1, covered: 1, eligible: 114 });
+    { attempts: 2, correct: 1, covered: 1, eligible: 144 });
 });

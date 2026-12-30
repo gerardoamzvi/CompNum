@@ -43,3 +43,7 @@
 ## Relecture des annales
 - Les questions 3, 12 et 20 passent en version 2 et entrent dans le score après vérification de leur correction proposée.
 - La banque contient 114 questions notées et 6 questions encore à vérifier.
+
+## Banque de 150 questions
+- Ajout de 30 QCM d’entraînement sur huit thèmes à partir des fiches du cours, avec explication pour chaque option.
+- La banque atteint 150 questions, dont 144 notées. La taille proposée en entraînement suit le nombre de questions actives de la banque.

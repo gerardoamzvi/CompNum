@@ -75,7 +75,7 @@ export async function dashboard() {
 }
 
 export async function startQuiz(mode: Mode, size: number, topic: string): Promise<Session | { error: string }> {
-  if (!modes.includes(mode) || !Number.isInteger(size) || size < 1 || size > 120 ||
+  if (!modes.includes(mode) || !Number.isSafeInteger(size) || size < 1 ||
       (topic && !Object.hasOwn(topics, topic))) throw new Error('Paramètres de session invalides.');
 
   const user = await currentUser();
@@ -132,9 +132,10 @@ export async function submitQuiz(
   const row = owned?.row;
   const actualMode = row?.mode ?? mode;
   const ids = Object.keys(responses).map(Number);
-  if (!modes.includes(actualMode) || ids.length === 0 || ids.length > 120) throw new Error('Réponses invalides.');
+  if (!modes.includes(actualMode) || ids.length === 0) throw new Error('Réponses invalides.');
   if (actualMode === 'exam' && ids.length !== 60) throw new Error('Remets les 60 réponses ensemble.');
   const pool = row?.snapshots ?? await questionBank();
+  if (ids.length > pool.length) throw new Error('Trop de réponses pour cette session.');
   const results: Record<number, ReturnType<typeof feedback>> = {};
   const answers = { ...row?.answers };
   for (const questionId of ids) {
