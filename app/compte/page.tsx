@@ -9,11 +9,18 @@ const titles = {
 };
 
 export default async function AccountPage({ searchParams }: {
-  searchParams: Promise<{ message?: string; recovery?: string; mode?: string }>;
+  searchParams: Promise<{ message?: string; recovery?: string; mode?: string; confirmation?: string }>;
 }) {
-  const { message, recovery, mode } = await searchParams;
+  const { message, recovery, mode, confirmation } = await searchParams;
   const user = await currentUser();
   const operation = mode === 'signup' || mode === 'reset' ? mode : 'login';
+
+  if (!user && authConfigured() && confirmation === 'signup') {
+    return <main className="auth-screen signup-confirmation">
+      <h1>Merci pour ton inscription</h1>
+      <p>Consulte ta boîte mail et clique sur le lien reçu pour confirmer ton adresse.</p>
+    </main>;
+  }
 
   return <main className={user ? undefined : 'auth-screen'}>
     <h1>{user ? 'Mon compte' : titles[operation]}</h1>

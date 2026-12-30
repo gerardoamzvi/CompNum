@@ -91,6 +91,8 @@ form input, form select { padding: 10px; border: 1px solid var(--control-line); 
 .quiz fieldset { min-width: 0; }
 .quiz { overflow-wrap: anywhere; }
 .auth-screen { width: min(100%, 440px); padding-top: clamp(20px, 8vh, 80px); }
+body:has(.signup-confirmation) > .toolbar { display: none; }
+.signup-confirmation { text-align: center; padding-top: clamp(48px, 18vh, 160px); }
 .auth-form { margin-top: 24px; }
 .auth-form button { width: 100%; }
 .auth-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; }

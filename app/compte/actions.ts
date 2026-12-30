@@ -38,7 +38,7 @@ export async function account(form: FormData) {
     const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: site + '/auth/callback' } });
     if (error) status('Inscription impossible. Vérifie ton adresse et réessaie.', operation);
     if (data.session) redirect('/');
-    status('Vérifie ta boîte de réception pour confirmer ton adresse.', operation);
+    redirect('/compte?confirmation=signup');
   }
   if (operation !== 'login') status('Action inconnue.');
   const { error } = await client.auth.signInWithPassword({ email, password });

@@ -35,6 +35,7 @@
 ## Parcours de connexion
 - Accueil et quiz accessibles après connexion lorsque Supabase Auth est configuré.
 - Un seul formulaire par écran pour la connexion, la création de compte et la récupération du mot de passe.
+- Après l’inscription, un écran dédié invite à confirmer l’adresse e-mail.
 
 ## Accueil adaptatif
 - Les thèmes s’affichent en cartes sur une à trois colonnes, avec un compteur de progression sur la ligne du titre.
